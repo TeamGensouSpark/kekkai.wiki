@@ -17,14 +17,14 @@ As for stuff launched from the player, you'll have to maybe add that data with a
 
 但使用user的属性会出现一些不确定性，这个属性在某种意义上来说是可变动的，于是我才采用了这样一个解决方案。
 
-## 例：使用IContainsTarget来传递Target
+## 例：使用IContainsSpellcardEntity来传递SpellcardEntity获取target
 
 ### 直接使用
 
 直接使用需要进行多次cast，需要找到一个非final的父类
 
 ```java
-IContainsTarget ict_shotData = (IContainsTarget) (AbstractShotData) shotData;
+IContainsSpellcardEntity icse_shotData = (IContainsSpellcardEntity) (AbstractShotData) shotData;
 
 //code here
 ```
@@ -35,27 +35,34 @@ IContainsTarget ict_shotData = (IContainsTarget) (AbstractShotData) shotData;
 KekkaiHelper里有一系列静态方法可供调用，使用它们，你就无需进行多次cast。
 
 ```java
-KekkaiHelper.setTarget(...)
-KekkaiHelper.hasTarget(...)
-KekkaiHelper.getTarget()
+KekkaiHelper.setSpellcardEntity(...)
+KekkaiHelper.hasSpellcardEntity(...)
+KekkaiHelper.getSpellcardEntity()
 ```
 
 ## 创建接口
 
 ```java
 @Mixin(value = ShotData.class, remap = false)
-public abstract class MixinShotData implements IContainsTarget, IContainsObjectMap {
-    private Entity target = null;
+public abstract class MixinShotData implements IContainsSpellcardEntity, IContainsObjectMap {
+    private SpellcardEntity spellcard = null;
     private Map<String, Object> objMap = new HashMap<String, Object>();
 
-    public Entity getTarget() {
-        return target;
-    }
+    public SpellcardEntity getSpellcardEntity() {
+        return this.spellcard;
+    };
 
-    public ShotData setTarget(Entity target) {
-        this.target = target;
+    public ShotData setSpellcardEntity(SpellcardEntity spellcard) {
+        this.spellcard = spellcard;
         return (ShotData) (Object) this;
-    }
+    };
+
+    public Boolean hasSpellcardEntity() {
+        if (spellcard != null) {
+            return true;
+        }
+        return false;
+    };
 
     public Map<String, Object> getMap() {
         return objMap;
