@@ -2,6 +2,8 @@
 
 注解注册依赖于反射，如果你有性能洁癖，可以选择常规注册方法。
 
+该功能的所有代码位于`io.github.teamgensouspark.kekkai.annotation`
+
 ## 标记符卡实体
 
 `name`是必选项，为你的符卡名称，`spellcard`和`characterFullName`可选，不填就为下方代码默认值，如果对应的`TouhouCharacter`没有找到，会返回一个`null`。
