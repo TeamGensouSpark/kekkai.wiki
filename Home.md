@@ -14,7 +14,7 @@
 
 ## 为什么需要Wiki
 
-DanmakuCore和Mirror没有文档，于是我找上Katrix来帮助我进行结界的开发指导，我再通过对DanmakuCore和Mirror痛苦地解读后才有了结界
+DanmakuCore和Mirror没有文档，于是我找上Katrix来帮助我进行结界的开发指导，我再通过对DanmakuCore和Mirror解读后才有了结界
 
 尽管已经简化了许多步骤，但使用一个新的lib，对于许多开发者来说难以下手，因此经过考虑后，写了这篇wiki，希望能够为你提供帮助，但既然命名为简明开发指南，结界的更多功能我希望你自己去探索。
 
