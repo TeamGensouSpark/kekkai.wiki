@@ -29,12 +29,12 @@ public class MySpellCardEntity extends SpellcardEntity {
 
 ## 传递包名
 
-你传递一个符卡实体类所在包的包名给`HanderDeclear`，传递的时机可以是`FMLPreInitializationEvent`，传递之后，`HanderDeclear`会在注册符卡时扫描这个包下的所有被标记了`SpellcardHandler`注解的类并完成注册（不扫描子目录）
+你传递一个符卡实体类所在包的包名给`ReflexBus`，传递的时机可以是`FMLPreInitializationEvent`，传递之后，`ReflexBus`会在注册符卡时扫描这个包下的所有被标记了`SpellcardHandler`注解的类并完成注册（不扫描子目录）
 
 ```java
 @EventHandler
 public static void PreInit(FMLPreInitializationEvent event) {
-    HanderDeclear.SPELLCARD_PACKAGES.add("io.github.teamgensouspark.kekkai.example");
+    ReflexBus.SPELLCARD_PACKAGES.add("io.github.teamgensouspark.kekkai.example");
 }
 ```
 
